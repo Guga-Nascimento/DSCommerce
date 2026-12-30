@@ -2,6 +2,7 @@ package com.guganascimento.dscommerce.entities;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
@@ -15,7 +16,8 @@ public class Product {
     private String name;
     @Column(columnDefinition = "TEXT")
     private String description;
-    private Double price;
+    @Column(precision = 12, scale = 2)
+    private BigDecimal price;
     private String imgUrl;
     @ManyToMany
     @JoinTable(name = "tb_product_category",
@@ -26,7 +28,7 @@ public class Product {
     private Set<OrderItem> items = new HashSet<>();
     public Product(){
     }
-    public Product(Long id, String name, String description, Double price, String imgUrl) {
+    public Product(Long id, String name, String description, BigDecimal price, String imgUrl) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -58,11 +60,11 @@ public class Product {
         this.description = description;
     }
 
-    public Double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(Double price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 

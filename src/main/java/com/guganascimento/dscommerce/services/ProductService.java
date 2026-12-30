@@ -5,6 +5,7 @@ import com.guganascimento.dscommerce.DTO.ProductDTO;
 import com.guganascimento.dscommerce.DTO.ProductMinDTO;
 import com.guganascimento.dscommerce.entities.Category;
 import com.guganascimento.dscommerce.entities.Product;
+import com.guganascimento.dscommerce.repositories.CategoryRepository;
 import com.guganascimento.dscommerce.repositories.ProductRepository;
 import com.guganascimento.dscommerce.services.exceptions.DatabaseException;
 import com.guganascimento.dscommerce.services.exceptions.ResourceNotFoundException;
@@ -21,6 +22,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class ProductService {
     @Autowired
     private ProductRepository repository;
+    @Autowired
+    private CategoryRepository categoryRepository;
+
     @Transactional(readOnly = true)
     public ProductDTO findById(Long id){
             Product product = repository.findById(id).orElseThrow(
@@ -76,8 +80,8 @@ public class ProductService {
 
         entity.getCategories().clear();
         for(CategoryDTO catDTO : dto.getCategories()){
-            Category cat = new Category();
-            cat.setId(catDTO.getId());
+            Category cat = categoryRepository.findById(catDTO.getId()).orElseThrow(
+                    () -> new ResourceNotFoundException("Categoria não encontrada: " + catDTO.getId()));
             entity.getCategories().add(cat);
         }
     }

@@ -1,10 +1,13 @@
 package com.guganascimento.dscommerce.DTO;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.guganascimento.dscommerce.entities.Order;
 import com.guganascimento.dscommerce.entities.OrderItem;
 import com.guganascimento.dscommerce.entities.OrderStatus;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,8 +20,9 @@ public class OrderDTO {
     private PaymentDTO payment;
 
     @NotEmpty(message = "deve ter ao menos um item")
-    private List<OrderItemDTO>items = new ArrayList<>();
+    private List<@Valid OrderItemDTO> items = new ArrayList<>();
 
+    @JsonCreator
     public OrderDTO(Long id, Instant moment, OrderStatus status, ClientDTO client, PaymentDTO payment) {
         this.id = id;
         this.moment = moment;
@@ -63,10 +67,10 @@ public class OrderDTO {
     public List<OrderItemDTO> getItems() {
         return items;
     }
-    public Double getTotal(){
-        double sum = 0;
+    public BigDecimal getTotal(){
+        BigDecimal sum = BigDecimal.ZERO;
         for (OrderItemDTO item : items){
-            sum += item.getSubTotal();
+            sum = sum.add(item.getSubTotal());
         }
         return sum;
     }

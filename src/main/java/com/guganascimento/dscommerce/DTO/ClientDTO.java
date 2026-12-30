@@ -1,5 +1,6 @@
 package com.guganascimento.dscommerce.DTO;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.guganascimento.dscommerce.entities.User;
 
 public class ClientDTO {
@@ -7,6 +8,7 @@ public class ClientDTO {
     private Long id;
     private String name;
 
+    @JsonCreator
     public ClientDTO(Long id, String name) {
         this.id = id;
         this.name = name;

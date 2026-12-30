@@ -12,8 +12,8 @@ public class AuthService {
     private UserService userService;
     public void validateSelfOrAdmin(long userId){
         User me = userService.authenticated();
-        if(!me.hassRole("ROLE_ADMIN") && !me.getId().equals(userId)){
-            throw new ForbiddenException("ACESS DENID");
+        if(!me.hasRole("ROLE_ADMIN") && !me.getId().equals(userId)){
+            throw new ForbiddenException("Acesso negado");
         }
 
     }

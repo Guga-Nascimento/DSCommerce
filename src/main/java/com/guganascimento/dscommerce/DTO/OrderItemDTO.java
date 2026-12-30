@@ -1,16 +1,27 @@
 package com.guganascimento.dscommerce.DTO;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.guganascimento.dscommerce.entities.OrderItem;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
+import java.math.BigDecimal;
 
 public class OrderItemDTO {
 
+    @NotNull(message = "Informe o produto")
     private Long productId;
     private String name;
-    private Double price;
+    private BigDecimal price;
+    @NotNull(message = "Informe a quantidade")
+    @Positive(message = "A quantidade precisa ser maior que zero")
+    @Max(value = 9999, message = "A quantidade máxima por item é 9999")
     private Integer quantity;
     private String imgUrl;
 
-    public OrderItemDTO(Long productId, String name, Double price, Integer quantity, String imgUrl) {
+    @JsonCreator
+    public OrderItemDTO(Long productId, String name, BigDecimal price, Integer quantity, String imgUrl) {
         this.productId = productId;
         this.name = name;
         this.price = price;
@@ -33,15 +44,15 @@ public class OrderItemDTO {
         return name;
     }
 
-    public Double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
     public Integer getQuantity() {
         return quantity;
     }
-    public Double getSubTotal(){
-        return price * quantity;
+    public BigDecimal getSubTotal(){
+        return price.multiply(BigDecimal.valueOf(quantity));
     }
 
     public String getImgUrl() {

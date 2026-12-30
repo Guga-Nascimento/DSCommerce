@@ -2,7 +2,6 @@ package com.guganascimento.dscommerce.services;
 
 import com.guganascimento.dscommerce.DTO.OrderDTO;
 import com.guganascimento.dscommerce.DTO.OrderItemDTO;
-import com.guganascimento.dscommerce.DTO.ProductDTO;
 import com.guganascimento.dscommerce.entities.*;
 import com.guganascimento.dscommerce.repositories.OrderItemRepository;
 import com.guganascimento.dscommerce.repositories.OrderRepository;
@@ -13,6 +12,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @Service
 public class OrderService {
@@ -41,12 +42,19 @@ public class OrderService {
         order.setStatus(OrderStatus.WAITING_PAYMENT);
         User user = userService.authenticated();
         order.setClient(user);
-        for (OrderItemDTO itemDTO : dto.getItems()) {
-            Product product = productRepository.getReferenceById(itemDTO.getProductId());
-            OrderItem orderItem = new OrderItem(order, product, itemDTO.getQuantity(), product.getPrice());
-            order.getItems().add(orderItem);
-        }
         repository.save(order);
+
+        // O mesmo produto em mais de uma linha vira um único item, com a quantidade somada.
+        Map<Long, Integer> quantities = new LinkedHashMap<>();
+        for (OrderItemDTO itemDTO : dto.getItems()) {
+            quantities.merge(itemDTO.getProductId(), itemDTO.getQuantity(), Integer::sum);
+        }
+        quantities.forEach((productId, quantity) -> {
+            Product product = productRepository.findById(productId).orElseThrow(
+                    () -> new ResourceNotFoundException("Produto não encontrado: " + productId));
+            // O preço vem sempre do catálogo, nunca do que o cliente enviou.
+            order.getItems().add(new OrderItem(order, product, quantity, product.getPrice()));
+        });
         orderItemRepository.saveAll(order.getItems());
         return new OrderDTO(order);
     }

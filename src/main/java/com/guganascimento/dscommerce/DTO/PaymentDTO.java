@@ -1,5 +1,6 @@
 package com.guganascimento.dscommerce.DTO;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.guganascimento.dscommerce.entities.Payment;
 
 import java.time.Instant;
@@ -9,6 +10,7 @@ public class PaymentDTO {
     private Long id;
     private Instant moment;
 
+    @JsonCreator
     public PaymentDTO(Long id, Instant moment) {
         this.id = id;
         this.moment = moment;

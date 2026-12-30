@@ -1,19 +1,17 @@
 package com.guganascimento.dscommerce.DTO;
 
 import com.guganascimento.dscommerce.entities.Product;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.Size;
 
+import java.math.BigDecimal;
 
 public class ProductMinDTO {
 
     private Long id;
     private String name;
-    private Double price;
+    private BigDecimal price;
     private String imgUrl;
 
-    public ProductMinDTO(Long id, String name, Double price, String imgUrl) {
+    public ProductMinDTO(Long id, String name, BigDecimal price, String imgUrl) {
         this.id = id;
         this.name = name;
         this.price = price;
@@ -34,7 +32,7 @@ public class ProductMinDTO {
         return name;
     }
 
-    public Double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
