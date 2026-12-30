@@ -35,7 +35,7 @@ Desenvolvi o projeto durante a formação da [DevSuperior](https://devsuperior.c
 | `POST` | `/orders` | Cliente |
 | `GET` | `/orders/{id}` | Dono do pedido ou administrador |
 
-Os erros têm sempre o mesmo formato. Dados inválidos respondem 422 e dizem qual campo corrigir:
+Os erros de regra de negócio e de validação usam o mesmo formato. Dados inválidos respondem 422 e dizem qual campo corrigir:
 
 ```json
 {
@@ -90,7 +90,7 @@ As credenciais acima servem só para desenvolvimento. Em outro ambiente, defina 
 ./mvnw test
 ```
 
-São 46 testes. Eles sobem a aplicação com o banco H2 e fazem login de verdade, então conferem a segurança junto com as regras: catálogo, validação, permissões de cada perfil, pedidos e CORS.
+São 46 testes. Eles usam o banco H2 e fazem login de verdade, então conferem a segurança junto com as regras: catálogo, validação, permissões de cada perfil, pedidos e CORS. Um deles sobe o servidor em uma porta real, para garantir que a aplicação inicia.
 
 ## Organização do código
 
